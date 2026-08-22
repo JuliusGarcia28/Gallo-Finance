@@ -1,50 +1,315 @@
-# Welcome to your Expo app 👋
+# Personal Finance Manager
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil para la **gestión de finanzas personales**, desarrollada con React Native y Expo. Permite administrar ingresos, gastos y deudas, consultar reportes financieros y mantener toda la información almacenada localmente mediante SQLite.
 
-## Get started
+El proyecto está diseñado como una aplicación **offline-first**, donde los datos financieros permanecen en el dispositivo del usuario. También permite **exportar e importar la base de datos**, facilitando la creación de respaldos y la migración de información entre dispositivos.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## Características
 
-2. Start the app
+*  Dashboard de resumen financiero
+*  Gestión de ingresos
+*  Gestión de gastos
+*  Gestión de deudas
+*  Reportes y estadísticas financieras
+*  Consulta de movimientos por fechas
+*  Organización mediante categorías
+*  Persistencia local utilizando SQLite
+*  Exportación de la base de datos
+*  Importación de la base de datos
+*  Funcionamiento sin conexión a Internet
+*  Los datos financieros permanecen almacenados localmente
+*  Generación de builds mediante Expo Application Services (EAS)
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## Tecnologías
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+| Tecnología   | Uso                                     |
+| ------------ | --------------------------------------- |
+| React Native | Desarrollo de la aplicación móvil       |
+| Expo SDK 54  | Plataforma y herramientas de desarrollo |
+| TypeScript   | Tipado estático                         |
+| SQLite       | Persistencia de datos local             |
+| EAS Build    | Generación de builds para Android/iOS   |
+| Node.js      | Entorno de desarrollo                   |
+| Git          | Control de versiones                    |
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## Arquitectura
 
-When you're ready, run:
+La aplicación utiliza una arquitectura **monolítica**, donde las diferentes funcionalidades de la aplicación se encuentran integradas dentro de un mismo proyecto móvil.
 
-```bash
-npm run reset-project
+A nivel conceptual, la aplicación se divide en diferentes responsabilidades:
+
+```text
+┌─────────────────────────────────────┐
+│           Mobile Application        │
+│                                     │
+│  ┌─────────────┐  ┌──────────────┐ │
+│  │ UI / Screens│  │   Reports    │ │
+│  └─────────────┘  └──────────────┘ │
+│           │              │          │
+│           └──────┬───────┘          │
+│                  │                  │
+│        ┌─────────▼─────────┐        │
+│        │ Business Logic    │        │
+│        └─────────┬─────────┘        │
+│                  │                  │
+│        ┌─────────▼─────────┐        │
+│        │ SQLite / Data     │        │
+│        │ Access Layer      │        │
+│        └─────────┬─────────┘        │
+│                  │                  │
+│             Local Database          │
+└─────────────────────────────────────┘
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+El almacenamiento local permite que las operaciones principales de la aplicación no dependan de un servidor o conexión permanente a Internet.
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## Almacenamiento de datos
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+La información de la aplicación se almacena utilizando **SQLite**.
 
-## Join the community
+Entre los datos gestionados se encuentran:
 
-Join our community of developers creating universal apps.
+* Ingresos
+* Gastos
+* Deudas
+* Categorías
+* Movimientos financieros
+* Información necesaria para generar reportes
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+La base de datos es local, por lo que la aplicación puede utilizarse sin conexión.
+
+### Importación y exportación
+
+La aplicación permite exportar la base de datos como archivo y posteriormente importarla.
+
+Esto proporciona una estrategia sencilla para:
+
+* Realizar respaldos personales.
+* Recuperar información.
+* Migrar datos entre dispositivos.
+* Mantener una copia externa de la información financiera.
+
+> La base de datos contiene información potencialmente sensible. Los archivos exportados deben tratarse como información privada y almacenarse de forma segura.
+
+---
+
+## Reportes
+
+La aplicación incluye herramientas de análisis para consultar el comportamiento financiero del usuario.
+
+Los reportes permiten visualizar información relacionada con:
+
+* Ingresos
+* Gastos
+* Balance
+* Deudas
+* Distribución de gastos
+* Comportamiento financiero por periodos
+
+El objetivo es convertir los movimientos registrados en información que facilite el seguimiento de las finanzas personales.
+
+---
+
+## Estructura del proyecto
+
+La estructura puede variar dependiendo de la evolución del proyecto, pero conceptualmente sigue una organización similar a:
+
+Gallo-Finance/
+├── assets/
+│   └── images
+│
+├── app/
+│   └── _layout.tsx
+│   └── database.tsx
+│   └── debts.tsx
+│   └── index.tsx
+│   └── modal.tsx
+│   └── movements.tsx
+│   └── reports.tsx
+│
+├── components/
+│   └── AlertProvider.tsx
+│   └── AppAlert.tsx
+│
+├── constants/
+│   └── theme.ts
+│   
+├── db/
+│   └── database.ts
+│   
+├── hooks/
+├── scripts/
+├── services/
+│   └── databaseBackup.ts
+│   └── exports.ts
+│   └── notifications.ts
+│   └── notificationScheduler.ts
+│   
+├── types/
+│   └── finance.ts
+│ 
+├── app.json
+├── eas.json
+├── package.json
+├── tsconfig.json
+├── eslint.config.js
+└── README.md
+
+### Principales responsabilidades
+
+**`components/`**
+
+Componentes reutilizables de la interfaz.
+
+**`screens/`**
+
+Pantallas principales de la aplicación.
+
+**`database/`**
+
+Lógica relacionada con SQLite, consultas, inicialización y operaciones sobre la base de datos.
+
+**`services/`**
+
+Servicios y operaciones de negocio.
+
+**`hooks/`**
+
+Hooks personalizados utilizados por la aplicación.
+
+**`utils/`**
+
+Funciones auxiliares y utilidades.
+
+---
+
+## Instalación
+
+### Requisitos
+
+Antes de comenzar necesitas tener instalado:
+
+* Node.js
+* npm
+* Expo CLI / herramientas de Expo
+* Android Studio para desarrollo Android o Xcode para iOS
+* Git
+
+### Clonar el repositorio
+
+```bash
+git clone https://github.com/JuliusGarcia28/Gallo-Finance
+cd Gallo-Finance
+```
+
+### Instalar dependencias
+
+```bash
+npm install
+```
+
+### Ejecutar en desarrollo
+
+```bash
+npx expo start
+```
+
+Dependiendo del entorno, puedes ejecutar la aplicación utilizando Expo Go, un emulador o un dispositivo físico.
+
+---
+
+## Builds con EAS
+
+El proyecto utiliza **Expo Application Services (EAS)** para generar builds de la aplicación.
+
+Para instalar EAS CLI:
+
+```bash
+npm install -g eas-cli
+```
+
+Iniciar sesión:
+
+```bash
+eas login
+```
+
+Configurar EAS en el proyecto:
+
+```bash
+eas build:configure
+```
+
+Generar un build:
+
+```bash
+eas build
+```
+
+Los perfiles de build utilizados por el proyecto se encuentran definidos en:
+
+```text
+eas.json
+```
+
+---
+
+## Base de datos y archivos locales
+
+Los archivos generados localmente por la aplicación, incluyendo bases de datos SQLite utilizadas durante la ejecución, no deberían almacenarse en Git salvo que formen parte intencional de los recursos iniciales de la aplicación.
+
+Por ejemplo:
+
+*.db
+*.sqlite
+*.sqlite3
+
+deben permanecer fuera del repositorio cuando representan datos generados por el usuario.
+
+---
+
+## Privacidad
+
+La aplicación está diseñada con un enfoque **local-first**.
+
+Los datos financieros se almacenan localmente en el dispositivo y no requieren de un servidor remoto para las operaciones principales.
+
+Los archivos de base de datos exportados pueden contener información financiera personal. Se recomienda mantenerlos en ubicaciones seguras y evitar compartirlos públicamente.
+
+---
+
+## Objetivo del proyecto
+
+Este proyecto fue desarrollado como una aplicación práctica para resolver la necesidad de llevar un control organizado de las finanzas personales desde un dispositivo móvil.
+
+Además de su propósito funcional, el proyecto permite demostrar experiencia práctica en:
+
+* Desarrollo móvil multiplataforma.
+* React Native.
+* Expo.
+* TypeScript.
+* Persistencia local con SQLite.
+* Diseño de aplicaciones offline-first.
+* Gestión de datos.
+* Generación de reportes.
+* Importación y exportación de información.
+* Control de versiones con Git.
+* Automatización de builds mediante EAS.
+
+---
+
+## 👨‍💻 Autor
+
+**[Julian JAvier Garcia Alvarez]**
+
+Desarrollador de software.
+
+---
