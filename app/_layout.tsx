@@ -1,24 +1,57 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useEffect } from 'react';
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import {
+  SQLiteProvider,
+  useSQLiteContext,
+} from 'expo-sqlite';
+
+import { AlertProvider } from '../components/AlertProvider';
+
+import { migrateDbIfNeeded } from '../db/database';
+
+import {
+  syncDebtNotifications,
+} from '../services/notifications';
+
+function NotificationInitializer() {
+  const db = useSQLiteContext();
+
+  useEffect(() => {
+    syncDebtNotifications(db).catch(
+      (error) => {
+        console.error(
+          'Error sincronizando notificaciones:',
+          error
+        );
+      }
+    );
+  }, [db]);
+
+  return null;
+}
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <SQLiteProvider
+      databaseName="finanzas.db"
+      onInit={migrateDbIfNeeded}
+    >
+      <AlertProvider>
+        <NotificationInitializer />
+
+        <Stack
+          screenOptions={{
+            headerShown: false,
+
+            contentStyle: {
+              backgroundColor:
+                '#F8FAFC',
+            },
+          }}
+        />
+      </AlertProvider>
+    </SQLiteProvider>
   );
 }
