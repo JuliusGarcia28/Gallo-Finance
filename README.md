@@ -122,6 +122,7 @@ El objetivo es convertir los movimientos registrados en información que facilit
 
 La estructura puede variar dependiendo de la evolución del proyecto, pero conceptualmente sigue una organización similar a:
 
+```text
 Gallo-Finance/
 ├── assets/
 │   └── images
@@ -162,6 +163,7 @@ Gallo-Finance/
 ├── tsconfig.json
 ├── eslint.config.js
 └── README.md
+´´´
 
 ### Principales responsabilidades
 
@@ -268,9 +270,11 @@ Los archivos generados localmente por la aplicación, incluyendo bases de datos 
 
 Por ejemplo:
 
+```text
 *.db
 *.sqlite
 *.sqlite3
+```
 
 deben permanecer fuera del repositorio cuando representan datos generados por el usuario.
 
@@ -306,7 +310,7 @@ Además de su propósito funcional, el proyecto permite demostrar experiencia pr
 
 ---
 
-## 👨‍💻 Autor
+## Autor
 
 **[Julian JAvier Garcia Alvarez]**
 
