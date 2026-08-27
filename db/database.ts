@@ -1136,7 +1136,9 @@ export async function getCurrentMonthInstallments(
 export async function getInstallmentsForNotifications(
   db: SQLiteDatabase
 ) {
-  const today = formatDate(new Date());
+  const today = formatDate(
+    new Date()
+  );
 
   return db.getAllAsync<{
     id: number;
@@ -1163,9 +1165,13 @@ export async function getInstallmentsForNotifications(
       FROM debt_installments
       INNER JOIN debts
         ON debts.id = debt_installments.debt_id
-      WHERE debt_installments.status != 'paid'
-        AND debts.current_balance > 0
+      WHERE debts.current_balance > 0
         AND debt_installments.due_date >= ?
+        AND (
+          debt_installments.status != 'paid'
+          OR debt_installments.amount_paid <
+             debt_installments.amount_due
+        )
       ORDER BY
         debt_installments.due_date ASC,
         debt_installments.installment_number ASC

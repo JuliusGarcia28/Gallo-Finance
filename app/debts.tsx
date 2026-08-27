@@ -18,13 +18,17 @@ import { useSQLiteContext } from 'expo-sqlite';
 
 import {
   createDebt,
-  getDebtsWithSummary,
   getDebtInstallments,
   getDebtPayments,
+  getDebtsWithSummary,
   payDebt,
 } from '../db/database';
 
 import { useAppAlert } from '../components/AlertProvider';
+
+import {
+  syncDebtNotifications,
+} from '../services/notifications';
 
 const money = (value: number) =>
   Number(value || 0).toLocaleString('es-MX', {
@@ -256,6 +260,8 @@ export default function DebtsScreen() {
 
       await load();
 
+      await syncDebtNotifications(db);
+
       success(
         'Deuda creada',
         `La deuda fue registrada con ${totalMonths} ${
@@ -369,6 +375,8 @@ export default function DebtsScreen() {
       );
 
       await load();
+
+      await syncDebtNotifications(db);
 
       success(
         'Pago registrado',
